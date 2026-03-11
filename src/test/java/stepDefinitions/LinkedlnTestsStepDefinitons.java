@@ -24,6 +24,12 @@ public class LinkedlnTestsStepDefinitons {
         linkedlnPage.loggedInToLinkedIn();
     }
 
+    @Given("Logged in to LinkedIn2")
+    public void loggedInToLinkedIn2() {
+        driver.get("https://www.linkedin.com/login");
+        linkedlnPage.loggedInToLinkedIn();
+    }
+
     @When("Create a new company page")
     public void createANewCompanyPage() {
         linkedlnPage.createANewCompanyPage();

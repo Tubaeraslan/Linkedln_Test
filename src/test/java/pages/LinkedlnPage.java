@@ -56,6 +56,27 @@ public class LinkedlnPage {
     @FindBy(xpath = "//*[@id=\":r1k:\"]/a/div/div/div")
     private WebElement resultButton;
 
+    @FindBy(css = "button[aria-label='İşletmelere özel']")
+    private WebElement isletmelereOzelButton;
+
+    @FindBy(linkText = "Şirket Sayfası Oluştur")
+    private WebElement sirketSayfasiOlusturLink;
+
+    @FindBy(xpath = "//button[.//span[text()='Şirket']]")
+    private WebElement sirketButton;
+
+    @FindBy(id = "single-line-text-form-component-urn-li-fsu-pageCreationFormItem-NAME")
+    private WebElement sirketAdiInput;
+
+    @FindBy(id = "single-line-text-form-component-urn-li-fsu-pageCreationFormItem-UNIVERSAL-NAME")
+    private WebElement linkedinAdresInput;
+
+    @FindBy(id = "urn:li:fsu_pageCreationFormItem:TERMS_AND_CONDITIONS-0")
+    private WebElement termsCheckbox;
+
+    @FindBy(xpath = "//button[contains(text(), 'Paylaşım yap')]")
+    private WebElement postButton;
+
     private void createPDF(List<String> lines, String fileName) {
         Document document = new Document();
         try {
@@ -86,31 +107,20 @@ public class LinkedlnPage {
 
     public void createANewCompanyPage() {
 
-//        wait.until(ExpectedConditions.visibilityOfElementLocated(isletmeButton)).click();
-//        wait.until(ExpectedConditions.visibilityOfElementLocated(sirketOlusturButton)).click();
-//        wait.until(ExpectedConditions.visibilityOfElementLocated(sirketButton)).click();
-//
-//        wait.until(ExpectedConditions.visibilityOfElementLocated(companyName))
-//                .sendKeys("TestCompanyAutomation");
-//
-//        driver.findElement(companyUrl)
-//                .sendKeys("testcompanyautomation123");
-//
-//
-//        driver.findElement(industryField)
-//                .sendKeys("Bilgi Hizmetleri");
-//
-//        // organization size dropdown
-//        Select size = new Select(driver.findElement(organizationSize));
-//        size.selectByVisibleText("2–10 çalışan");
-//
-//        // organization type dropdown
-//        Select type = new Select(driver.findElement(organizationType));
-//        type.selectByVisibleText("Özel şirket");
-//
-//        // terms checkbox
-//        wait.until(ExpectedConditions.elementToBeClickable(termsCheckbox))
-//                .click();
+        wait.until(ExpectedConditions.elementToBeClickable(isletmelereOzelButton)).click();
+        wait.until(ExpectedConditions.elementToBeClickable(sirketSayfasiOlusturLink)).click();
+        wait.until(ExpectedConditions.elementToBeClickable(sirketButton)).click();
+
+        wait.until(ExpectedConditions.elementToBeClickable(sirketAdiInput))
+                .sendKeys("TestCompanyAutomation");
+
+        wait.until(ExpectedConditions.elementToBeClickable(linkedinAdresInput))
+                .sendKeys("testcompanyautomation123");
+
+
+        // terms checkbox
+        wait.until(ExpectedConditions.elementToBeClickable(termsCheckbox))
+                .click();
 
         // create company page
 //        wait.until(ExpectedConditions.elementToBeClickable(createButton))
