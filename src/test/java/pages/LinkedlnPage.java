@@ -77,6 +77,21 @@ public class LinkedlnPage {
     @FindBy(xpath = "//button[contains(text(), 'Paylaşım yap')]")
     private WebElement postButton;
 
+    @FindBy(xpath = "//div[@role='textbox']")
+    private WebElement postTextArea;
+
+    @FindBy(xpath = "//button[contains(@aria-label,'Paylaş')]")
+    private WebElement sharePostButton;
+
+    @FindBy(xpath = "//span[text()='Settings']")
+    private WebElement settingsButton;
+
+    @FindBy(xpath = "//button[contains(text(),'Delete Page')]")
+    private WebElement deletePageButton;
+
+    @FindBy(xpath = "//button[contains(text(),'Confirm')]")
+    private WebElement confirmDeleteButton;
+
     private void createPDF(List<String> lines, String fileName) {
         Document document = new Document();
         try {
@@ -97,10 +112,8 @@ public class LinkedlnPage {
 
         wait.until(ExpectedConditions.visibilityOf(emailField)).sendKeys("deneme@gmail.com");
 
-        // password alanı
         wait.until(ExpectedConditions.visibilityOf(passwordField)).sendKeys("deneme");
 
-        // login button
         wait.until(ExpectedConditions.elementToBeClickable(loginButton)).click();
 
     }
@@ -118,7 +131,6 @@ public class LinkedlnPage {
                 .sendKeys("testcompanyautomation123");
 
 
-        // terms checkbox
         wait.until(ExpectedConditions.elementToBeClickable(termsCheckbox))
                 .click();
 
@@ -130,10 +142,22 @@ public class LinkedlnPage {
 
     public void postAMessageOnTheCompanyPage() {
 
+        wait.until(ExpectedConditions.elementToBeClickable(postButton)).click();
+
+        wait.until(ExpectedConditions.visibilityOf(postTextArea))
+                .sendKeys("Automation test post");
+
+        wait.until(ExpectedConditions.elementToBeClickable(sharePostButton))
+                .click();
     }
 
-    public void deleteTheCompanyPage() {
+    public void deleteTheCompanyPage(){
 
+        wait.until(ExpectedConditions.elementToBeClickable(settingsButton)).click();
+
+        wait.until(ExpectedConditions.elementToBeClickable(deletePageButton)).click();
+
+        wait.until(ExpectedConditions.elementToBeClickable(confirmDeleteButton)).click();
     }
 
     public void searchFor(String keyword) {
